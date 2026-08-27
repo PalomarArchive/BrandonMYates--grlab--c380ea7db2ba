@@ -17,7 +17,7 @@ On top of the framework sit machine-checked **exact solutions**:
 * Schwarzschild — `R_μν = 0` (and Birkhoff uniqueness in this gauge);
 * Schwarzschild–de Sitter and static de Sitter — `R_μν = Λ g_μν`;
 * Reissner–Nordström — `G_μν = 8π T_μν` for the *defined* Maxwell stress-energy tensor
-  of the Coulomb field, i.e. the full Einstein–Maxwell system;
+  of the Coulomb field, i.e. the Einstein equation with the defined Maxwell stress tensor (Maxwell's equations are not stated);
 * ingoing Vaidya — `R_μν = (2 m′(v)/r²) δ^v_μ δ^v_ν`, rank-at-most-one null dust (rank one wherever m′(v) ≠ 0), for an
   arbitrary once-differentiable mass function (not static, not diagonal);
 * spatially flat FLRW — the Friedmann equations in Einstein-tensor form;
