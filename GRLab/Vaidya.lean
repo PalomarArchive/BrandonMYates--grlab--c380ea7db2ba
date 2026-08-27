@@ -5,7 +5,7 @@ Released under Apache 2.0 license.
 import GRLab.VaidyaGamma
 
 /-!
-# The Vaidya solution: Ricci is rank-one null dust
+# The Vaidya solution: Ricci is rank-at-most-one null dust (rank one wherever m′(v) ≠ 0)
 
 **The non-static flagship of `GRLab`.**  For the ingoing Eddington–Finkelstein metric
 
@@ -15,7 +15,7 @@ with an arbitrary differentiable mass function `m : ℝ → ℝ`,
 
   `R_{μν} = (2 m′(v)/r²) δ^v_μ δ^v_ν`,   `R = 0`,   `G_{μν} = R_{μν}`.
 
-The Ricci tensor is **rank one** and **null**: it is a positive multiple of `l_μ l_ν` with
+The Ricci tensor is **null** and of **rank at most one** (rank one wherever m′(v) ≠ 0): it is a positive multiple of `l_μ l_ν` with
 `l_μ = δ^v_μ` the ingoing null covector (`g^{μν} l_μ l_ν = g^{vv} = 0`).  That is precisely
 the statement that Vaidya is the field of a radial flux of null dust with energy density
 `m′(v)/(4π r²)`.  The vanishing of the scalar curvature is not an extra computation: it is
@@ -253,7 +253,7 @@ theorem ricci_vaidya {m m₁ : ℝ → ℝ} {x : Fin 4 → ℝ}
   · exact ricci_v_32 hp3 hp0r hpr hpt hg hb hr0 hs
   · exact ricci_v_33 hp3 hp0r hpr hpt hg hb hr0 hs
 
-/-- **The Ricci tensor of Vaidya is rank-one null dust**:
+/-- **The Ricci tensor of Vaidya is rank-at-most-one null dust (rank one wherever m′(v) ≠ 0)**:
 `R_{μν} = (2 m′(v)/r²) δ^v_μ δ^v_ν`. -/
 theorem ricci_vaidya_null_dust {m m₁ : ℝ → ℝ} {x : Fin 4 → ℝ}
     (hD : ∀ᶠ s in 𝓝 (x 0), HasDerivAt m (m₁ s) s)

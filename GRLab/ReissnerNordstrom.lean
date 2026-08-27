@@ -6,7 +6,7 @@ import GRLab.SSEinstein
 import GRLab.Lapse
 
 /-!
-# Reissner–Nordström solves the Einstein–Maxwell equations
+# Reissner–Nordström satisfies the Einstein equation with the defined Maxwell stress tensor
 
 In coordinates `(t, r, θ, φ)` with signature `(−,+,+,+)` and `G = c = 1`,
 
@@ -206,7 +206,7 @@ theorem faradayInvariant_coulomb {M Q : ℝ} {x : Fin 4 → ℝ} (hx : x ∈ RNR
   field_simp
   ring1
 
-/-! ### The Einstein–Maxwell equations -/
+/-! ### The Einstein equation with the Maxwell stress tensor -/
 
 /-- `8π · (1/4π) = 2`.  Isolated so that the sixteen component goals are `π`-free. -/
 private lemma eight_pi_mul_quarter_pi_inv (z : ℝ) :

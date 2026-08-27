@@ -114,7 +114,7 @@ GRLab/DeSitter.lean        static de Sitter; Minkowski in spherical coordinates
 GRLab/Kiselev.lean         f = 1 − 2M/r − c r^{−(3w+1)}, a real-power radial profile
 GRLab/VaidyaChart.lean     the ingoing Vaidya chart: metric, inverse, Γ and ∂Γ tables
 GRLab/VaidyaGamma.lean     the Christoffel table for that chart
-GRLab/Vaidya.lean          R_μν = (2m′(v)/r²) δ^v_μ δ^v_ν — rank-one null dust
+GRLab/Vaidya.lean          R_μν = (2m′(v)/r²) δ^v_μ δ^v_ν — rank-at-most-one null dust (rank one wherever m′(v) ≠ 0)
 GRLab/FLRW.lean            spatially flat FLRW and the Friedmann equations
 GRLab/Portable.lean        Mathlib-only restatement + rfl bridges
 ```
@@ -212,7 +212,7 @@ static spherically symmetric gauge**, not the full theorem: staticity is assumed
 the genuine theorem derives it from the vacuum equations for a general, possibly time-dependent,
 spherically symmetric metric.
 
-### `GRLab/ReissnerNordstrom.lean` — the Einstein–Maxwell system
+### `GRLab/ReissnerNordstrom.lean` — the Einstein equation with the Maxwell stress tensor
 
 The one place a stress-energy tensor is *defined*. `coulombF Q` is the Faraday tensor of the
 Coulomb field `F = (Q/r²) dt ∧ dr`; `faradayUp`, `faradayInvariant` and `faradayContract` raise
@@ -242,7 +242,7 @@ the only metric in the library that is neither static nor diagonal. Its inverse 
 
 `R_{μν} = (2 m′(v)/r²) δ^v_μ δ^v_ν`,
 
-rank one and null. `vaidya_scalarCurvature_eq_zero` follows in three lines and no calculus: the
+of rank at most one and null (rank one wherever m′(v) ≠ 0). `vaidya_scalarCurvature_eq_zero` follows in three lines and no calculus: the
 only nonvanishing Ricci component is `R_{vv}` and `g^{vv} = 0`, so the trace vanishes because
 the Ricci tensor is *null* — the same mechanism that makes null dust traceless. `einstein_vaidya`
 then gives the Einstein-tensor form, and `vaidya_ricciFlatAt_iff` says Vaidya is a vacuum exactly

@@ -98,7 +98,7 @@ theorem schwarzschild_ricci_flat_selfContained (M : ℝ) (x : Fin 4 → ℝ)
 
 Everything below is appended in the same style: self-contained Mathlib-only definitions,
 `rfl` bridges proving they are definitionally the library's, and then the Challenge
-statements for Schwarzschild–de Sitter, Reissner–Nordström (Einstein–Maxwell), Vaidya
+statements for Schwarzschild–de Sitter, Reissner–Nordström (Einstein equation with the Maxwell stress tensor), Vaidya
 (null dust), flat FLRW (the Friedmann equations) and static de Sitter.
 
 Two more curvature definitions are needed — the scalar curvature and the Einstein tensor —
@@ -224,12 +224,12 @@ theorem schwarzschildDeSitter_einstein_space_selfContained (M Λ : ℝ) (x : Fin
   rw [h, Rc_eq]
   exact GRLab.ricci_sds hr hs hF hR b d
 
-/-- **Reissner–Nordström solves the Einstein–Maxwell equations — Palomar-portable form.**
+/-- **Reissner–Nordström satisfies the Einstein equation with the defined Maxwell stress tensor — Palomar-portable form.**
 
 `G_{μν} = 8π T_{μν}`, where `T` is the *defined* Maxwell stress-energy tensor of the
 Coulomb field `F = (Q/r²) dt ∧ dr`, with every index raised by the inverse metric.  Both
 sides are built from the self-contained definitions above, so this is the whole
-Einstein–Maxwell system for the charged black hole in Mathlib-only terms. -/
+Einstein equation with the defined Maxwell stress tensor for the charged black hole in Mathlib-only terms; Maxwell's equations are not stated. -/
 theorem reissnerNordstrom_einstein_maxwell_selfContained (M Q : ℝ) (x : Fin 4 → ℝ)
     (hr : 0 < x 1) (hf : 1 - 2 * M / x 1 + Q ^ 2 / (x 1) ^ 2 ≠ 0)
     (hs : Real.sin (x 2) ≠ 0) (b d : Fin 4) :
@@ -247,7 +247,7 @@ theorem reissnerNordstrom_scalarCurvature_selfContained (M Q : ℝ) (x : Fin 4 �
   rw [hg, Sc_eq]
   exact GRLab.reissnerNordstrom_scalarCurvature_eq_zero ⟨hr, hf, hs⟩
 
-/-- **The Vaidya Ricci tensor is rank-one null dust — Palomar-portable form.**
+/-- **The Vaidya Ricci tensor is rank-at-most-one null dust (rank one wherever m′(v) ≠ 0) — Palomar-portable form.**
 
 `R_{μν} = (2 m′(v)/r²) δ^v_μ δ^v_ν` for an arbitrary once-differentiable mass function. -/
 theorem vaidya_null_dust_selfContained (m m₁ : ℝ → ℝ) (x : Fin 4 → ℝ)
